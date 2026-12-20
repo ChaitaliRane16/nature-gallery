@@ -1,95 +1,94 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Chaitali's Nature Gallery — DevOps Edition</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earth Natural Beauty — Print Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-theme="light">
-  <nav class="navbar">
-    <div class="brand">🌿 Nature Gallery</div>
-    <div class="nav-actions">
-      <button type="button" class="nav-btn active" data-view="gallery">Gallery</button>
-      <button type="button" class="nav-btn" data-view="orders">Orders (<span id="orderCount">0</span>)</button>
-      <button type="button" class="nav-btn" data-view="status">Ops Status</button>
-      <button type="button" id="themeToggle" aria-label="Toggle theme">🌙</button>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <h1>Earth Natural Beauty</h1>
-    <p>Curated prints, filterable catalog, and CI/CD-delivered static architecture.</p>
-    <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search title or tags (sunset, forest, ocean)..." />
-      <select id="categoryFilter" aria-label="Filter by category">
-        <option value="all">All Categories</option>
-        <option value="sunset">Sunset & Hills</option>
-        <option value="forest">Forest</option>
-        <option value="ocean">Ocean</option>
-      </select>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-home">Earth Natural Beauty</a>
+      <nav class="nav-actions" aria-label="Primary">
+        <button type="button" class="nav-btn is-active" data-view="gallery">Gallery</button>
+        <button type="button" class="nav-btn" data-view="orders">
+          Orders <span class="count-pill" id="order-count">0</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <span id="theme-label">Light</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-    <!-- View 1: Gallery -->
-    <section id="view-gallery" class="view active">
-      <div id="galleryGrid" class="grid"></div>
+  <main class="container" id="top">
+    <section id="gallery-view">
+      <section class="hero-stage" aria-label="Featured photographs">
+        <div class="hero-copy">
+          <p class="eyebrow">Open Edition Prints</p>
+          <h1>Earth Natural Beauty</h1>
+          <p class="hero-lead">
+            Quiet light across ridges, coasts, and old trails—printed on archival cotton paper.
+          </p>
+          <div class="hero-meta">
+            <span id="hero-title">Sunset Over Hills</span>
+            <span id="hero-note">Warm sandstone and late highway light.</span>
+          </div>
+          <div class="hero-controls">
+            <button type="button" class="ghost-btn" id="prev-slide" aria-label="Previous photograph">Prev</button>
+            <div class="dots" id="hero-dots" role="tablist" aria-label="Slide selector"></div>
+            <button type="button" class="ghost-btn" id="next-slide" aria-label="Next photograph">Next</button>
+          </div>
+        </div>
+
+        <figure class="hero-frame" id="hero-frame">
+          <img id="hero-img" src="" alt="" />
+        </figure>
+      </section>
+
+      <section class="toolbar" aria-label="Catalog filters">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Search by place, mood, or tag..."
+          aria-label="Search prints"
+        />
+        <div class="chip-row" id="category-chips" role="group" aria-label="Categories">
+          <button type="button" class="chip is-active" data-category="all">All</button>
+          <button type="button" class="chip" data-category="mountains">Mountains</button>
+          <button type="button" class="chip" data-category="forest">Forest</button>
+          <button type="button" class="chip" data-category="coast">Coast</button>
+          <button type="button" class="chip" data-category="fields">Fields</button>
+        </div>
+      </section>
+
+      <section class="catalog-grid" id="catalog-grid" aria-label="Print catalog"></section>
     </section>
 
-    <!-- View 2: Orders & Inquiry -->
-    <section id="view-orders" class="view">
-      <h2>Demo Orders & Inquiries</h2>
-      <div id="ordersList" class="card-panel"></div>
-      <form id="inquiryForm" class="card-panel form-grid" novalidate>
-        <h3>Send Custom Print Request</h3>
-        <input id="reqName" placeholder="Your Name" required />
-        <input id="reqEmail" type="email" placeholder="Email" required />
-        <textarea id="reqNotes" placeholder="Print size, framing, or notes" required></textarea>
-        <button type="submit" class="btn primary">Submit Request</button>
-        <p id="reqFeedback" class="muted"></p>
-      </form>
-    </section>
-
-    <!-- View 3: Ops Status -->
-    <section id="view-status" class="view">
-      <h2>Deployment & Health Metadata</h2>
-      <div class="card-panel status-grid">
-        <div><strong>App Version:</strong> <span id="appVersion">2.0.0-dev</span></div>
-        <div><strong>Theme Mode:</strong> <span id="currentTheme">light</span></div>
-        <div><strong>Storage Check:</strong> <span id="storageHealth">checking...</span></div>
-        <div><strong>Asset Load Probe:</strong> <span id="assetHealth">checking...</span></div>
+    <section id="orders-view" class="orders-section" hidden>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Print Bag</p>
+          <h2>Your Orders</h2>
+        </div>
+        <button type="button" class="ghost-btn" id="clear-orders">Clear Bag</button>
       </div>
+      <div id="orders-list" class="orders-list"></div>
     </section>
   </main>
 
-  <!-- Detail / Demo Order Modal -->
-  <dialog id="detailDialog" class="dialog">
-    <article>
-      <header class="dialog-head">
-        <h3 id="dlgTitle">Print Details</h3>
-        <button type="button" id="closeDialog" aria-label="Close">✕</button>
-      </header>
-      <img id="dlgImg" alt="" />
-      <p id="dlgMeta" class="muted"></p>
-      <label>
-        Edition:
-        <select id="dlgEdition">
-          <option value="Digital HD (₹400)">Digital HD (₹400)</option>
-          <option value="Matte Print A4 (₹500)">Matte Print A4 (₹500)</option>
-          <option value="Framed A3 (₹950)">Framed A3 (₹950)</option>
-        </select>
-      </label>
-      <div class="dialog-actions">
-        <button type="button" id="confirmOrderBtn" class="btn primary">Record Demo Order</button>
-      </div>
-    </article>
-  </dialog>
-
-  <footer class="footer">
-    <p>© 2026 Earth Natural Beauty · Demo checkout (no real payments)</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Earth Natural Beauty</span>
+      <span class="muted">Archival landscape prints · Saved locally in your browser</span>
+    </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js"></script>
 </body>
 </html>
